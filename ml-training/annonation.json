@@ -1,0 +1,42 @@
+[
+  {
+    "video_path": "squat/Model1.mp4",
+    "exercise_type": "squat",
+    "form_score": 100
+  },
+  {
+    "video_path": "pushup/Model1.mp4",
+    "exercise_type": "pushup",
+    "form_score": 90
+  },
+  {
+    "video_path": "deadlift/Model1.mp4",
+    "exercise_type": "deadlift",
+    "form_score": 90
+  },
+  {
+    "video_path": "vocotruyen/Model1.mp4",
+    "exercise_type": "vocotruyen",
+    "form_score": 90
+  },
+  {
+    "video_path": "squat/model2.mp4",
+    "exercise_type": "squat",
+    "form_score": 80
+  },
+  {
+    "video_path": "pushup/model2.mp4",
+    "exercise_type": "pushup",
+    "form_score": 95
+  },
+  {
+    "video_path": "deadlift/model2.mp4",
+    "exercise_type": "deadlift",
+    "form_score": 75
+  },
+  {
+    "video_path": "vocotruyen/model2.mp4",
+    "exercise_type": "vocotruyen",
+    "form_score": 100
+  }
+]
