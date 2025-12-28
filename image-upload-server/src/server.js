@@ -20,11 +20,15 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Create uploads directory if it doesn't exist
-const uploadPath = path.join(
-  __dirname,
-  "..",
-  process.env.UPLOAD_PATH || "uploads"
-);
+const projectRoot = path.join(__dirname, "..");
+let uploadPath;
+if (process.env.UPLOAD_PATH) {
+  uploadPath = path.isAbsolute(process.env.UPLOAD_PATH)
+    ? process.env.UPLOAD_PATH
+    : path.join(projectRoot, process.env.UPLOAD_PATH);
+} else {
+  uploadPath = path.join(projectRoot, "uploads");
+}
 if (!fs.existsSync(uploadPath)) {
   fs.mkdirSync(uploadPath, { recursive: true });
   console.log(`Created upload directory: ${uploadPath}`);
@@ -71,8 +75,8 @@ app.use((req, res) => {
 // Error handling middleware
 app.use(errorHandler);
 
-// Start server
-app.listen(PORT, () => {
+// Start server (exported for testing)
+const server = app.listen(PORT, () => {
   console.log(`
 ╔════════════════════════════════════════════════╗
 ║   FitCoach Image Upload Server                ║
@@ -93,3 +97,6 @@ process.on("SIGTERM", () => {
     console.log("HTTP server closed");
   });
 });
+
+// Export app and server to allow tests to import and close server
+module.exports = { app, server };

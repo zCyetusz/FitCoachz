@@ -8,11 +8,15 @@ const path = require("path");
 const sharp = require("sharp");
 const { v4: uuidv4 } = require("uuid");
 
-const UPLOAD_PATH = path.join(
-  __dirname,
-  "../../",
-  process.env.UPLOAD_PATH || "uploads"
-);
+const projectRoot = path.join(__dirname, "../../");
+let UPLOAD_PATH;
+if (process.env.UPLOAD_PATH) {
+  UPLOAD_PATH = path.isAbsolute(process.env.UPLOAD_PATH)
+    ? process.env.UPLOAD_PATH
+    : path.join(projectRoot, process.env.UPLOAD_PATH);
+} else {
+  UPLOAD_PATH = path.join(projectRoot, "uploads");
+}
 
 /**
  * Upload a single file

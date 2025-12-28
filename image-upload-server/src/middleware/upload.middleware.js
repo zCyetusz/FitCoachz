@@ -7,11 +7,15 @@ const multer = require("multer");
 const path = require("path");
 const { v4: uuidv4 } = require("uuid");
 
-const UPLOAD_PATH = path.join(
-  __dirname,
-  "../../",
-  process.env.UPLOAD_PATH || "uploads"
-);
+const projectRoot = path.join(__dirname, "../../");
+let UPLOAD_PATH;
+if (process.env.UPLOAD_PATH) {
+  UPLOAD_PATH = path.isAbsolute(process.env.UPLOAD_PATH)
+    ? process.env.UPLOAD_PATH
+    : path.join(projectRoot, process.env.UPLOAD_PATH);
+} else {
+  UPLOAD_PATH = path.join(projectRoot, "uploads");
+}
 const MAX_FILE_SIZE = parseInt(process.env.MAX_FILE_SIZE) || 10 * 1024 * 1024; // 10MB
 
 const ALLOWED_IMAGE_TYPES = (
