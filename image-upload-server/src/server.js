@@ -75,19 +75,39 @@ app.use((req, res) => {
 // Error handling middleware
 app.use(errorHandler);
 
-// Start server (exported for testing)
-const server = app.listen(PORT, () => {
+// Get local IP address for display
+const getLocalIP = () => {
+  const os = require("os");
+  const interfaces = os.networkInterfaces();
+  for (const name of Object.keys(interfaces)) {
+    for (const iface of interfaces[name]) {
+      if (iface.family === "IPv4" && !iface.internal) {
+        return iface.address;
+      }
+    }
+  }
+  return "localhost";
+};
+
+const localIP = getLocalIP();
+
+// Start server - bind to 0.0.0.0 to accept connections from all interfaces
+const server = app.listen(PORT, "0.0.0.0", () => {
   console.log(`
-╔════════════════════════════════════════════════╗
-║   FitCoach Image Upload Server                ║
-║   Environment: ${process.env.NODE_ENV || "development"}                    ║
-║   Port: ${PORT}                                   ║
-║   Upload Path: ${uploadPath}     ║
-╚════════════════════════════════════════════════╝
+╔════════════════════════════════════════════════════════╗
+║   FitCoach Image Upload Server                         ║
+║   Environment: ${(process.env.NODE_ENV || "development").padEnd(
+    15
+  )}                   ║
+║   Port: ${String(PORT).padEnd(10)}                                   ║
+╚════════════════════════════════════════════════════════╝
   `);
-  console.log(`Server is running on http://localhost:${PORT}`);
-  console.log(`Health check: http://localhost:${PORT}/health`);
-  console.log(`Upload endpoint: http://localhost:${PORT}/api/upload`);
+  console.log(`📍 Local:    http://localhost:${PORT}`);
+  console.log(`📍 Network:  http://${localIP}:${PORT}`);
+  console.log(`\n🔗 Endpoints:`);
+  console.log(`   Health:   http://${localIP}:${PORT}/health`);
+  console.log(`   Upload:   http://${localIP}:${PORT}/api/upload`);
+  console.log(`\n💡 Use the Network URL for mobile devices on the same WiFi`);
 });
 
 // Graceful shutdown

@@ -88,7 +88,7 @@ def train_form_evaluator(data_dir: str, output_dir: str):
     
     # Load annotations
     dataset = FormQualityDataset(data_dir)
-    videos, scores, exercise_types = dataset.load_annotations()
+    videos, scores, exercise_types = dataset.load_annotations()..
     
     print(f"Loaded {len(videos)} annotated videos")
     
